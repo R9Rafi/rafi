@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AK-47 CYBERFORCE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #050505;
+      color: #e5e7eb;
+      font-family: 'JetBrains+Mono', monospace;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .orbitron { font-family: 'Orbitron', sans-serif; }
+    
+    /* Scanline effect */
+    .scanline {
+      width: 100%;
+      height: 100px;
+      z-index: 10;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0) 100%);
+      opacity: 0.1;
+      position: fixed;
+      bottom: 100%;
+      animation: scanline 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scanline {
+      0% { bottom: 100%; }
+      100% { bottom: -100px; }
+    }
+
+    .glitch-text {
+      text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                  -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                  0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+      animation: glitch 500ms infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.05em 0 rgba(0, 255, 0, 0.75), 0.025em 0.05em 0 rgba(0, 0, 255, 0.75); }
+      14% { text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.05em 0 rgba(0, 255, 0, 0.75), 0.025em 0.05em 0 rgba(0, 0, 255, 0.75); }
+      15% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75), -0.05em -0.05em 0 rgba(0, 255, 0, 0.75); }
+      49% { text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75), -0.05em -0.05em 0 rgba(0, 255, 0, 0.75); }
+      50% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75), 0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75); }
+      99% { text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75), 0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75); }
+      100% { text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.025em 0 rgba(0, 255, 0, 0.75), -0.025em -0.05em 0 rgba(0, 255, 0, 0.75); }
+    }
+
+    /* Gradients for Buttons */
+    .cyber-gradient-inactive {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 4px 6px rgba(0,0,0,0.5);
+    }
+    
+    .cyber-gradient-active {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #450a0a 100%);
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.2), 0 0 15px rgba(220,38,38,0.3);
+    }
+
+    /* Classic High-End Gradients */
+    .classic-card-gradient {
+      background: linear-gradient(145deg, #111111 0%, #050505 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 40px rgba(220, 38, 38, 0.02);
+    }
+
+    .classic-red-gradient {
+      background: linear-gradient(to bottom, #dc2626, #991b1b);
+      box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+    }
+
+    .classic-red-gradient:hover {
+      background: linear-gradient(to bottom, #ef4444, #dc2626);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
+    }
+
+    /* Input Selection Animation */
+    .focus-animate:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.3), inset 0 0 5px rgba(0,0,0,0.5);
+      transform: scale(1.005);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* General Hover Interaction */
+    .hover-scale {
+      transition: all 0.2s ease-in-out;
+    }
+    .hover-scale:hover {
+      transform: scale(1.02);
+      filter: brightness(1.1);
+    }
+
+    /* Selection specific animations */
+    @keyframes cyber-select-flash {
+      0% { transform: scale(0.96); filter: brightness(2); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    @keyframes cyber-border-pulse {
+      0%, 100% { border-color: rgba(220, 38, 38, 0.4); box-shadow: 0 0 5px rgba(220, 38, 38, 0.2); }
+      50% { border-color: rgba(255, 255, 255, 0.6); box-shadow: 0 0 15px rgba(220, 38, 38, 0.6); }
+    }
+
+    @keyframes inner-scan {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    @keyframes noise-anim {
+      0% { clip: rect(44px, 9999px, 56px, 0); }
+      20% { clip: rect(12px, 9999px, 88px, 0); }
+      40% { clip: rect(66px, 9999px, 12px, 0); }
+      60% { clip: rect(4px, 9999px, 78px, 0); }
+      80% { clip: rect(98px, 9999px, 44px, 0); }
+      100% { clip: rect(22px, 9999px, 5px, 0); }
+    }
+
+    .animate-cyber-select {
+      animation: cyber-select-flash 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
+                 cyber-border-pulse 2s infinite ease-in-out;
+    }
+
+    .inner-scanline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: inner-scan 2.5s infinite linear;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .noise-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(rgba(0,0,0,0) 0%, rgba(255,255,255,0.03) 1%, rgba(0,0,0,0) 2%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .selected .noise-overlay {
+      opacity: 1;
+      animation: noise-anim 0.2s infinite linear alternate-reverse;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #000;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 2px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #444;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div id="root"></div>
+</body>
+</html>
